@@ -14,7 +14,9 @@
 
 **Um modelo pronto para o seu bot do Telegram gerar renda — em um único arquivo Python.**
 
-Este repositório conecta o seu bot do Telegram à rede de anúncios [MGRAM](https://mgram.biz/pt?utm_source=github&utm_medium=ganhar-dinheiro-bot-telegram&utm_campaign=pt&utm_content=lead). Antes de responder, o bot mostra **tarefas de patrocinadores** (entrar em um canal, iniciar um bot) — é a inscrição obrigatória; depois de uma resposta útil, mostra um **Reply Ad** curto. Você recebe **70% de cada anúncio**, desde o primeiro usuário, com saques em USDT. Se o MGRAM não responder ou não houver tarefas, o usuário segue normalmente — o seu bot nunca quebra.
+Este repositório conecta o seu bot do Telegram à rede de anúncios [MGRAM](https://mgram.biz/pt?utm_source=github&utm_medium=ganhar-dinheiro-bot-telegram&utm_campaign=pt&utm_content=lead). Antes de responder, o bot mostra **tarefas de patrocinadores** (entrar em um canal, iniciar um bot) — é a inscrição obrigatória; depois de uma resposta útil, mostra um **Reply Ad** curto. Você recebe **70% de cada anúncio**, com saques em USDT: as tarefas de patrocinadores funcionam logo após a aprovação do bot (a partir de 10 usuários ativos) e os Reply Ads, a partir de 50 usuários. Se o MGRAM não responder ou não houver tarefas, o usuário segue normalmente — o seu bot nunca quebra.
+
+**Não programa?** Conecte o seu bot pelo token no @mgram e o MGRAM faz o resto: encontra os anunciantes, revisa os anúncios e os mostra aos usuários do bot. Você não escreve código nem muda nada no bot: [como funciona](https://mgram.biz/pt/monetizar-bot-telegram-sem-programar?utm_source=github&utm_medium=ganhar-dinheiro-bot-telegram&utm_campaign=pt&utm_content=nocode).
 
 ## O que tem aqui
 
@@ -30,15 +32,17 @@ Este repositório conecta o seu bot do Telegram à rede de anúncios [MGRAM](htt
 | Passo | O que o usuário vê | Chamada à API |
 |:---:|---|---|
 | 1 | Escreve para o seu bot | — |
-| 2 | Botões dos patrocinadores e «✅ Verificar» | `POST /tasks` |
+| 2 | Botões dos patrocinadores e «Verificar» | `POST /tasks` |
 | 3 | Toca em «Verificar» e ganha acesso | `POST /tasks/check` |
 | 4 | A resposta do seu bot | — |
 | 5 | Um anúncio curto do seu bot | `POST /reply-ads/show` |
 
+Como a API funciona, passo a passo (em inglês): [Telegram bot monetization API](https://mgram.biz/en/blog/telegram-bot-monetization-api?utm_source=github&utm_medium=ganhar-dinheiro-bot-telegram&utm_campaign=pt&utm_content=apiguide).
+
 ## Começo rápido
 
 1. Conecte seu bot no [@mgram](https://t.me/mgram?start=add_token-gh_b_pt) — envie o token do @BotFather (a mensagem é apagada na hora).
-2. No @mgram: **estatísticas do bot → Settings → API access** — copie a chave.
+2. No @mgram: **My resources** → seu bot → **Tasks API for your bot users ›** → **API key and docs ›** — copie a chave.
 3. Rode:
 
 ```bash
@@ -61,9 +65,9 @@ await gate.show_ad(message)  # um anúncio após a resposta útil
 
 | Formato | A partir de | Você recebe |
 |---|---|---|
-| Tarefas de patrocinadores | o primeiro usuário | por inscrição ou início confirmado pelo Telegram |
-| Reply Ads | 50 usuários | a cada 1.000 impressões entregues |
-| Disparos (ativados no @mgram) | 50 usuários | por mensagem entregue |
+| Tarefas de patrocinadores | 10 usuários ativos, após a aprovação | por inscrição ou início confirmado pelo Telegram |
+| Reply Ads (ativados no @mgram) | 50 usuários | a cada 1.000 impressões entregues |
+| Disparos (configurados no @mgram) | 50 usuários | por mensagem entregue |
 
 Valores atuais: [mgram.biz/pt/monetizar-bot-telegram](https://mgram.biz/pt/monetizar-bot-telegram?utm_source=github&utm_medium=ganhar-dinheiro-bot-telegram&utm_campaign=pt&utm_content=rates). Fazendas e repetições nunca são pagas. Hoje a maioria das campanhas vem de anunciantes que falam russo.
 
@@ -94,7 +98,7 @@ No CryptoBot ou em USDT na rede TON, sem documentos.
 </details>
 <details><summary><b>Preciso de um bot grande?</b></summary>
 
-Não: as tarefas de patrocinadores funcionam desde o primeiro usuário.
+Não. Para ser aprovado, o bot precisa de pelo menos 10 usuários ativos; as tarefas de patrocinadores funcionam logo depois, e Reply Ads e disparos começam com 50 usuários.
 
 </details>
 
